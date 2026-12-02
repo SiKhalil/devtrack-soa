@@ -9,7 +9,31 @@
         <version>1.0.0-SNAPSHOT</version>
     </parent>
 
-    <!-- Phase 1 : référentiel qualité XML, schéma XSD, validation et requêtes XPath (JAXP). -->
+    <!-- Phase 1 : référentiel qualité XML, schéma XSD, validation et requêtes XPath (JAXP).
+         JAXP fait partie du JDK : aucune dépendance n'est nécessaire hormis JUnit pour les tests. -->
     <artifactId>devtrack-xml</artifactId>
     <name>DevTrack - XML (XSD, XPath)</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.11.4</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Permet de lancer la démonstration : mvnw -pl devtrack-xml compile exec:java -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <mainClass>devtrack.xml.DemoXml</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

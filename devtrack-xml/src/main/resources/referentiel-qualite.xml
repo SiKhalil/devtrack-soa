@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Référentiel qualité DevTrack : les règles appliquées par le service d'audit.
+  Pour chaque type de livrable, on liste des règles du type « métrique OPÉRATEUR seuil ».
+  Modifier ce fichier change le comportement de l'audit sans recompiler le code.
+  Valeur de la métrique documentationPresente : 1 = présente, 0 = absente.
+-->
+<referentiel version="1.0" dateMiseAJour="2026-12-02"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:noNamespaceSchemaLocation="referentiel-qualite.xsd">
+
+    <typeLivrable code="RELEASE" seuilConformite="80">
+        <regle id="R01" metrique="couvertureTests" operateur="MIN" seuil="70" poids="30" severite="MAJEURE" bloquante="true">
+            <message>La couverture de tests d'une release doit atteindre au moins 70 %.</message>
+        </regle>
+        <regle id="R02" metrique="bugsCritiques" operateur="MAX" seuil="0" poids="40" severite="CRITIQUE" bloquante="true">
+            <message>Une release ne doit contenir aucun bug critique ouvert.</message>
+        </regle>
+        <regle id="R03" metrique="documentationPresente" operateur="EGAL" seuil="1" poids="15" severite="MAJEURE" bloquante="false">
+            <message>La documentation de la release doit être présente.</message>
+        </regle>
+        <regle id="R04" metrique="nbTodo" operateur="MAX" seuil="20" poids="15" severite="MINEURE" bloquante="false">
+            <message>Une release ne doit pas contenir plus de 20 TODO dans le code.</message>
+        </regle>
+    </typeLivrable>
+
+    <typeLivrable code="RAPPORT_TESTS" seuilConformite="75">
+        <regle id="R05" metrique="couvertureTests" operateur="MIN" seuil="80" poids="60" severite="MAJEURE" bloquante="true">
+            <message>Un rapport de tests doit montrer une couverture d'au moins 80 %.</message>
+        </regle>
+        <regle id="R06" metrique="bugsCritiques" operateur="MAX" seuil="0" poids="40" severite="CRITIQUE" bloquante="true">
+            <message>Le rapport de tests ne doit signaler aucun bug critique ouvert.</message>
+        </regle>
+    </typeLivrable>
+
+    <typeLivrable code="DOCUMENTATION" seuilConformite="70">
+        <regle id="R07" metrique="documentationPresente" operateur="EGAL" seuil="1" poids="70" severite="MAJEURE" bloquante="true">
+            <message>Le livrable de documentation doit être effectivement présent.</message>
+        </regle>
+        <regle id="R08" metrique="nbTodo" operateur="MAX" seuil="5" poids="30" severite="MINEURE" bloquante="false">
+            <message>La documentation ne doit pas contenir plus de 5 TODO.</message>
+        </regle>
+    </typeLivrable>
+</referentiel>

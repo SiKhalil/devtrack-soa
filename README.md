@@ -4,7 +4,7 @@ Plateforme d'audit de qualité logicielle, de gestion d'incidents et de conformi
 
 Mini-projet « Architecture SOA et services web » (LSI3, Faculté des Sciences de Sfax, 2026-2027).
 
-> État : phase 0 (squelette et base de données). Le README sera complété au fil des phases.
+> État : phases 0 (squelette, base de données) et 1 (XML, XSD, XPath) terminées. Le README sera complété au fil des phases.
 
 ## Architecture prévue
 
@@ -35,4 +35,18 @@ Le script supprime et recrée la base `devtrack`, avec 3 projets, 6 livrables et
 
 ```powershell
 .\mvnw.cmd compile
+```
+
+## Module XML (phase 1)
+
+Fichiers de référence : [referentiel-qualite.xml](devtrack-xml/src/main/resources/referentiel-qualite.xml) (règles qualité par type de livrable) et [referentiel-qualite.xsd](devtrack-xml/src/main/resources/referentiel-qualite.xsd) (schéma de validation). Un document volontairement invalide est fourni dans `exemples/referentiel-invalide.xml`.
+
+Lancer les tests, puis la démonstration (validation XSD et requêtes XPath) :
+
+```powershell
+.\mvnw.cmd -pl devtrack-xml test
+```
+
+```powershell
+.\mvnw.cmd -pl devtrack-xml compile exec:java
 ```

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Document volontairement invalide : sert à démontrer que le XSD rejette les mauvaises valeurs. -->
+<referentiel version="1.0" dateMiseAJour="2026-12-02">
+    <typeLivrable code="RELEASE" seuilConformite="150">
+        <regle id="R1" metrique="vitesse" operateur="MIN" seuil="70" poids="0" severite="MAJEURE" bloquante="peutetre">
+            <message>Ok</message>
+        </regle>
+    </typeLivrable>
+</referentiel>
