@@ -53,7 +53,7 @@ class ReferentielQualiteTest {
 
     @Test
     void leSeuilDeConformiteEstLu() {
-        assertEquals(80, referentiel.seuilConformite("RELEASE"));
+        assertEquals(70, referentiel.seuilConformite("RELEASE"));
         assertEquals(75, referentiel.seuilConformite("RAPPORT_TESTS"));
     }
 

@@ -1,0 +1,8 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:aud="http://devtrack/audit">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <aud:listerRegles>
+         <typeLivrable>RELEASE</typeLivrable>
+      </aud:listerRegles>
+   </soapenv:Body>
+</soapenv:Envelope>

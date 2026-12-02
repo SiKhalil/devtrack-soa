@@ -12,4 +12,72 @@
     <!-- Phase 2 : service SOAP d'audit (Jakarta XML Web Services + JAXB). -->
     <artifactId>devtrack-soap</artifactId>
     <name>DevTrack - Service SOAP d'audit</name>
+
+    <dependencies>
+        <!-- Le référentiel qualité (XML, XSD, XPath) de la phase 1 -->
+        <dependency>
+            <groupId>devtrack</groupId>
+            <artifactId>devtrack-xml</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- Jakarta XML Web Services : annotations et API -->
+        <dependency>
+            <groupId>jakarta.xml.ws</groupId>
+            <artifactId>jakarta.xml.ws-api</artifactId>
+            <version>4.0.2</version>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.jws</groupId>
+            <artifactId>jakarta.jws-api</artifactId>
+            <version>3.0.0</version>
+        </dependency>
+        <!-- Implémentation de référence (publication, serveur HTTP intégré) -->
+        <dependency>
+            <groupId>com.sun.xml.ws</groupId>
+            <artifactId>jaxws-rt</artifactId>
+            <version>4.0.3</version>
+        </dependency>
+
+        <!-- JAXB : conversion objets Java <-> XML -->
+        <dependency>
+            <groupId>jakarta.xml.bind</groupId>
+            <artifactId>jakarta.xml.bind-api</artifactId>
+            <version>4.0.2</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+            <version>4.0.5</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.11.4</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Publier le service : mvnw -pl devtrack-soap exec:exec
+                 On lance une vraie JVM (exec:exec) et non exec:java : avec exec:java, les classes sont
+                 chargées dans un chargeur isolé et JAXB ne retrouve pas son implémentation lors de la
+                 construction d'un SOAP Fault dans un autre thread. -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <executable>${java.home}/bin/java</executable>
+                    <arguments>
+                        <argument>-classpath</argument>
+                        <classpath/>
+                        <argument>devtrack.soap.PublicateurAudit</argument>
+                    </arguments>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

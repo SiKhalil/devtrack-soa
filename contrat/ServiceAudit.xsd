@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.3 git-revision#a57c222. --><xs:schema xmlns:tns="http://devtrack/audit" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" version="1.0" targetNamespace="http://devtrack/audit">
+
+<xs:element name="AuditFault" nillable="true" type="tns:DetailErreur"></xs:element>
+
+<xs:element name="auditerLivrable" type="tns:auditerLivrable"></xs:element>
+
+<xs:element name="auditerLivrableResponse" type="tns:auditerLivrableResponse"></xs:element>
+
+<xs:element name="listerRegles" type="tns:listerRegles"></xs:element>
+
+<xs:element name="listerReglesResponse" type="tns:listerReglesResponse"></xs:element>
+
+<xs:element name="listerTypesLivrable" type="tns:listerTypesLivrable"></xs:element>
+
+<xs:element name="listerTypesLivrableResponse" type="tns:listerTypesLivrableResponse"></xs:element>
+
+<xs:element name="rapportAudit" type="tns:RapportAudit"></xs:element>
+
+<xs:complexType name="auditerLivrable">
+<xs:sequence>
+<xs:element name="livrable" type="tns:LivrableAAuditer" form="unqualified" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="LivrableAAuditer">
+<xs:sequence>
+<xs:element name="nom" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="type" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="version" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="couvertureTests" type="xs:double"></xs:element>
+<xs:element name="bugsCritiques" type="xs:int"></xs:element>
+<xs:element name="documentationPresente" type="xs:boolean"></xs:element>
+<xs:element name="nbTodo" type="xs:int"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="auditerLivrableResponse">
+<xs:sequence>
+<xs:element name="rapport" type="tns:RapportAudit" form="unqualified" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RapportAudit">
+<xs:sequence>
+<xs:element name="nomLivrable" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="typeLivrable" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="score" type="xs:int"></xs:element>
+<xs:element name="seuilConformite" type="xs:int"></xs:element>
+<xs:element name="verdict" type="tns:Verdict" minOccurs="0"></xs:element>
+<xs:element name="violations" minOccurs="0">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="violation" type="tns:Violation" minOccurs="0" maxOccurs="unbounded"></xs:element>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+<xs:element name="dateAudit" type="xs:string" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Violation">
+<xs:sequence>
+<xs:element name="regleId" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="metrique" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="operateur" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="seuil" type="xs:double"></xs:element>
+<xs:element name="valeurMesuree" type="xs:double"></xs:element>
+<xs:element name="severite" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="bloquante" type="xs:boolean"></xs:element>
+<xs:element name="message" type="xs:string" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="DetailErreur">
+<xs:sequence>
+<xs:element name="code" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="detail" type="xs:string" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listerRegles">
+<xs:sequence>
+<xs:element name="typeLivrable" type="xs:string" form="unqualified" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listerReglesResponse">
+<xs:sequence>
+<xs:element name="regle" type="tns:RegleInfo" form="unqualified" minOccurs="0" maxOccurs="unbounded"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RegleInfo">
+<xs:sequence>
+<xs:element name="id" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="metrique" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="operateur" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="seuil" type="xs:double"></xs:element>
+<xs:element name="poids" type="xs:int"></xs:element>
+<xs:element name="severite" type="xs:string" minOccurs="0"></xs:element>
+<xs:element name="bloquante" type="xs:boolean"></xs:element>
+<xs:element name="message" type="xs:string" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listerTypesLivrable">
+<xs:sequence></xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listerTypesLivrableResponse">
+<xs:sequence>
+<xs:element name="type" type="xs:string" form="unqualified" minOccurs="0" maxOccurs="unbounded"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:simpleType name="Verdict">
+<xs:restriction base="xs:string">
+<xs:enumeration value="CONFORME"></xs:enumeration>
+<xs:enumeration value="NON_CONFORME"></xs:enumeration>
+</xs:restriction>
+</xs:simpleType>
+</xs:schema>

@@ -1,0 +1,16 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:aud="http://devtrack/audit">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <aud:auditerLivrable>
+         <livrable>
+            <aud:nom>Mon livrable</aud:nom>
+            <aud:type>PROTOTYPE</aud:type>
+            <aud:version>1.0</aud:version>
+            <aud:couvertureTests>50</aud:couvertureTests>
+            <aud:bugsCritiques>0</aud:bugsCritiques>
+            <aud:documentationPresente>true</aud:documentationPresente>
+            <aud:nbTodo>0</aud:nbTodo>
+         </livrable>
+      </aud:auditerLivrable>
+   </soapenv:Body>
+</soapenv:Envelope>
