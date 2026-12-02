@@ -4,7 +4,16 @@ Plateforme d'audit de qualité logicielle, de gestion d'incidents et de conformi
 
 Mini-projet « Architecture SOA et services web » (LSI3, Faculté des Sciences de Sfax, 2026-2027).
 
-> État : phases 0 (squelette, base de données), 1 (XML, XSD, XPath), 2 (service SOAP) et 3 (API REST + MySQL) terminées. Le README sera complété au fil des phases.
+> État : phases 0 à 4 terminées (squelette et base, XML/XSD/XPath, service SOAP, API REST + MySQL, interface JavaFX). Il reste le rapport PDF, la vidéo et les fiches de feedback.
+
+## Démarrage rapide (3 terminaux)
+
+1. Démarrer MySQL dans XAMPP et créer la base (voir plus bas).
+2. `.\serveur-rest.cmd` : API REST sur Tomcat 10 (`http://localhost:8080/devtrack/api`).
+3. `.\serveur-soap.cmd` : service SOAP d'audit (`http://localhost:8081/audit?wsdl`).
+4. `.\client.cmd` : interface graphique JavaFX.
+
+Ordre conseillé : base, REST, SOAP, puis client. Si un service est arrêté, l'interface l'indique clairement.
 
 ## Architecture prévue
 
@@ -120,3 +129,28 @@ curl.exe -i -X POST -H "Content-Type: application/json" -d '{\"nom\":\"Mon proje
 Organisation en couches : `modele` (entités JPA), `metier` (validation et règles de cohérence), `ressource` (JAX-RS, traduit HTTP en appels métier), `erreur` (exceptions et gestionnaire JSON), `persistance` (`JpaUtil`).
 
 Les tests d'intégration (`ApiRestTest`) lancent l'API réelle sur un port libre avec une base H2 en mémoire : aucun MySQL n'est nécessaire pour `.\mvnw.cmd test`.
+
+## Interface graphique (phase 4)
+
+Application JavaFX qui remplace la console et consomme les deux services :
+
+- **Projets, Livrables, Incidents** : CRUD complet via l'API REST (JSON sur HTTP). Les erreurs du serveur (validation 400, conflit 409, absence 404) sont affichées avec les messages de l'API.
+- **Audit qualité** : le client envoie les métriques d'un livrable au service **SOAP** (proxy généré par `wsimport` depuis le WSDL), affiche le rapport (verdict, score, règles violées) et les règles du référentiel XML, puis enregistre le résultat dans l'historique via **REST**. C'est le client qui orchestre les deux services, qui ne se connaissent pas.
+- Les appels réseau s'exécutent hors du thread JavaFX : la fenêtre ne se fige jamais.
+
+| | |
+|---|---|
+| ![Projets](docs/captures/01-projets.png) | ![Livrables](docs/captures/02-livrables.png) |
+| ![Audit](docs/captures/03-audit.png) | ![Incidents](docs/captures/04-incidents.png) |
+
+Erreur de validation renvoyée par l'API et affichée telle quelle :
+
+![Erreur de validation](docs/captures/05-erreur-validation.png)
+
+Adresses des services modifiables sans recompiler : propriétés `devtrack.rest.url` et `devtrack.soap.url`.
+
+Les captures ci-dessus sont produites par un outil de test (`OutilCaptures`) qui pilote la vraie fenêtre contre les vrais serveurs :
+
+```powershell
+.\mvnw.cmd -pl devtrack-client test-compile exec:exec -Dexec.classpathScope=test -Dclient.mainClass=devtrack.client.OutilCaptures
+```

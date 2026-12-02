@@ -1,0 +1,102 @@
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-base: #f4f6f9;
+}
+
+/* En-tête et barre d'état */
+.entete {
+    -fx-background-color: #1f3a5f;
+    -fx-padding: 12 18 12 18;
+}
+.entete .titre {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+.entete .sous-titre {
+    -fx-text-fill: #b8c7dc;
+    -fx-font-size: 12px;
+}
+.barre-etat {
+    -fx-padding: 6 14 6 14;
+    -fx-background-color: #e8edf3;
+    -fx-border-color: #cfd8e3 transparent transparent transparent;
+    -fx-text-fill: #33475b;
+}
+.etat-erreur {
+    -fx-text-fill: #b00020;
+    -fx-font-weight: bold;
+}
+
+/* Titres, panneaux */
+.titre-section {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3a5f;
+}
+.panneau {
+    -fx-background-color: white;
+    -fx-border-color: #d5dde8;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 14;
+}
+
+/* Boutons */
+.bouton-principal {
+    -fx-background-color: #1f3a5f;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.bouton-principal:hover {
+    -fx-background-color: #2b5084;
+}
+.bouton-danger {
+    -fx-background-color: #c62828;
+    -fx-text-fill: white;
+}
+.bouton-danger:hover {
+    -fx-background-color: #d94141;
+}
+.bouton-audit {
+    -fx-background-color: #00796b;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.bouton-audit:hover {
+    -fx-background-color: #129484;
+}
+
+/* Verdict d'audit */
+.badge {
+    -fx-padding: 6 18 6 18;
+    -fx-background-radius: 16;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+}
+.badge-conforme {
+    -fx-background-color: #2e7d32;
+}
+.badge-non-conforme {
+    -fx-background-color: #c62828;
+}
+.badge-neutre {
+    -fx-background-color: #9aa5b1;
+}
+.score {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Lignes de tableau */
+.table-row-cell.ligne-critique {
+    -fx-background-color: #fdecea;
+}
+.table-row-cell.ligne-critique:selected {
+    -fx-background-color: -fx-selection-bar;
+}
+.table-row-cell.ligne-resolue {
+    -fx-opacity: 0.6;
+}
