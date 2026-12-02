@@ -4,7 +4,7 @@ Plateforme d'audit de qualité logicielle, de gestion d'incidents et de conformi
 
 Mini-projet « Architecture SOA et services web » (LSI3, Faculté des Sciences de Sfax, 2026-2027).
 
-> État : phases 0 (squelette, base de données), 1 (XML, XSD, XPath) et 2 (service SOAP) terminées. Le README sera complété au fil des phases.
+> État : phases 0 (squelette, base de données), 1 (XML, XSD, XPath), 2 (service SOAP) et 3 (API REST + MySQL) terminées. Le README sera complété au fil des phases.
 
 ## Architecture prévue
 
@@ -82,3 +82,41 @@ Tests (unitaires, JAXB, et intégration SOAP réelle sur un port libre) :
 ```powershell
 .\mvnw.cmd test
 ```
+
+## API REST (phase 3)
+
+API JAX-RS (Jersey 3) déployée sur Tomcat 10, persistance JPA/Hibernate dans MySQL, échanges en JSON. Trois entités (`projet`, `livrable`, `incident`) plus l'historique des `audit`.
+
+Prérequis : MySQL (XAMPP) démarré et base créée avec `base-de-donnees/schema.sql`. Lancer ensuite (construit le WAR et démarre Tomcat sans modifier son installation ; Ctrl+C pour arrêter) :
+
+```powershell
+.\serveur-rest.cmd
+```
+
+Si Tomcat n'est pas dans `Downloads\apache-tomcat-10.1.62`, définir d'abord `CATALINA_HOME`. L'API est alors sur `http://localhost:8080/devtrack/api`. Connexion à la base (par défaut XAMPP : `root`, sans mot de passe) modifiable par les variables d'environnement `DEVTRACK_DB_URL`, `DEVTRACK_DB_USER`, `DEVTRACK_DB_PASSWORD`. Après avoir rejoué `schema.sql`, redémarrer Tomcat (ses connexions pointent vers l'ancienne base).
+
+| Verbe | Adresse | Rôle | Statuts |
+|---|---|---|---|
+| GET | `/projets` (`?responsable=`) | lister | 200 |
+| GET | `/projets/{id}` | lire | 200, 404 |
+| POST | `/projets` | créer | 201 + `Location`, 400, 409 |
+| PUT | `/projets/{id}` | remplacer | 200, 400, 404, 409 |
+| DELETE | `/projets/{id}` | supprimer | 204, 404, 409 (projet non vide) |
+| GET / POST | `/projets/{id}/livrables` | lister / déposer un livrable | 200, 201, 400, 404, 409 |
+| GET / PUT / DELETE | `/livrables/{id}` | lire / remplacer / supprimer (avec ses audits) | 200, 204, 400, 404, 409 |
+| GET / POST | `/livrables/{id}/audits` | historique / enregistrer un audit | 200, 201, 400, 404 |
+| GET | `/audits/{id}` | lire un audit | 200, 404 |
+| GET | `/incidents` (`?statut=&severite=&projetId=`) | lister avec filtres | 200, 400 |
+| POST | `/incidents` | créer (`projetId` dans le corps) | 201, 400 |
+| GET / PUT / DELETE | `/incidents/{id}` | lire / remplacer / supprimer | 200, 204, 400, 404 |
+| PATCH | `/incidents/{id}` | modifier le statut et/ou l'assigné | 200, 400, 404 |
+
+Toute erreur renvoie le même JSON : `{"statut", "erreur", "message", "details", "chemin"}`. Exemple de création :
+
+```powershell
+curl.exe -i -X POST -H "Content-Type: application/json" -d '{\"nom\":\"Mon projet\",\"responsable\":\"Sami\"}' http://localhost:8080/devtrack/api/projets
+```
+
+Organisation en couches : `modele` (entités JPA), `metier` (validation et règles de cohérence), `ressource` (JAX-RS, traduit HTTP en appels métier), `erreur` (exceptions et gestionnaire JSON), `persistance` (`JpaUtil`).
+
+Les tests d'intégration (`ApiRestTest`) lancent l'API réelle sur un port libre avec une base H2 en mémoire : aucun MySQL n'est nécessaire pour `.\mvnw.cmd test`.

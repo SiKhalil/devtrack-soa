@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd"
+             version="3.1">
+
+    <!-- Unité de persistance : liste des entités. L'adresse de la base, l'utilisateur et le mot de passe
+         ne sont PAS écrits ici : ils sont fournis par JpaUtil (valeurs par défaut XAMPP, surchargeables
+         par variables d'environnement), pour ne pas figer de configuration dans le dépôt. -->
+    <persistence-unit name="devtrack" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>devtrack.rest.modele.Projet</class>
+        <class>devtrack.rest.modele.Livrable</class>
+        <class>devtrack.rest.modele.Incident</class>
+        <class>devtrack.rest.modele.Audit</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+    </persistence-unit>
+</persistence>

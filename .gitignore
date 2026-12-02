@@ -1,6 +1,9 @@
 # Dossiers générés (interdits dans le dépôt par l'énoncé)
 target/
 
+# Dossier de travail de Tomcat (généré par serveur-rest.cmd)
+.tomcat/
+
 # IDE
 .idea/
 *.iml
