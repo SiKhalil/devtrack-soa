@@ -1,0 +1,865 @@
+{
+  "info": {
+    "name": "DevTrack SOA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Tests de l'API REST et du service SOAP de DevTrack SOA. Prérequis : MySQL démarré, serveur-rest.cmd et serveur-soap.cmd lancés. Exécuter avec Collection Runner (Run collection) : les requêtes s'enchaînent (les identifiants créés sont réutilisés) et la collection se nettoie à la fin."
+  },
+  "item": [
+    {
+      "name": "1 - Projets (REST)",
+      "item": [
+        {
+          "name": "Créer un projet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projets"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"{{nomProjet}}\",\n  \"description\": \"Créé depuis Postman\",\n  \"responsable\": \"Khalil\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"nomProjet\", \"Projet Postman \" + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Location renvoyée\", () => pm.expect(pm.response.headers.get(\"Location\")).to.include(\"/projets/\"));",
+                  "const p = pm.response.json();",
+                  "pm.test(\"Projet créé avec un id et une date\", () => { pm.expect(p.id).to.be.a(\"number\"); pm.expect(p.dateCreation).to.exist; });",
+                  "pm.collectionVariables.set(\"projetId\", p.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Lister les projets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projets"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Liste non vide\", () => pm.expect(pm.response.json().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Lire un projet",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projets/{{projetId}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Responsable = Khalil\", () => pm.expect(pm.response.json().responsable).to.eql(\"Khalil\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Modifier un projet (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projets/{{projetId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"{{nomProjet}}\",\n  \"description\": \"Modifié depuis Postman\",\n  \"responsable\": \"Ameni\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Responsable modifié\", () => pm.expect(pm.response.json().responsable).to.eql(\"Ameni\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 - Livrables (REST)",
+      "item": [
+        {
+          "name": "Déposer un livrable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projets/{{projetId}}/livrables"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Release Postman\",\n  \"type\": \"RELEASE\",\n  \"version\": \"1.0\",\n  \"couvertureTests\": 65,\n  \"bugsCritiques\": 1,\n  \"documentationPresente\": true,\n  \"nbTodo\": 12\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Location vers /livrables/\", () => pm.expect(pm.response.headers.get(\"Location\")).to.include(\"/livrables/\"));",
+                  "pm.collectionVariables.set(\"livrableId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Lister les livrables du projet",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projets/{{projetId}}/livrables"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"1 livrable\", () => pm.expect(pm.response.json().length).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Lire un livrable",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livrables/{{livrableId}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Couverture 65\", () => pm.expect(pm.response.json().couvertureTests).to.eql(65));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 - Incidents (REST)",
+      "item": [
+        {
+          "name": "Créer un incident",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incidents"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projetId\": {{projetId}},\n  \"livrableId\": {{livrableId}},\n  \"titre\": \"Plantage au démarrage\",\n  \"severite\": \"CRITIQUE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Statut par défaut OUVERT\", () => pm.expect(pm.response.json().statut).to.eql(\"OUVERT\"));",
+                  "pm.collectionVariables.set(\"incidentId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Changer le statut (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incidents/{{incidentId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"statut\": \"EN_COURS\",\n  \"assigne\": \"Khalil\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "const i = pm.response.json();",
+                  "pm.test(\"Statut EN_COURS et assigné\", () => { pm.expect(i.statut).to.eql(\"EN_COURS\"); pm.expect(i.assigne).to.eql(\"Khalil\"); });",
+                  "pm.test(\"Le titre n'a pas changé\", () => pm.expect(i.titre).to.eql(\"Plantage au démarrage\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtrer les incidents critiques du projet",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/incidents?projetId={{projetId}}&severite=CRITIQUE"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"1 incident critique\", () => pm.expect(pm.response.json().length).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 - Historique des audits (REST)",
+      "item": [
+        {
+          "name": "Enregistrer un audit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/livrables/{{livrableId}}/audits"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"score\": 50,\n  \"verdict\": \"NON_CONFORME\",\n  \"violations\": \"R01, R02\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Location vers /audits/\", () => pm.expect(pm.response.headers.get(\"Location\")).to.include(\"/audits/\"));",
+                  "pm.collectionVariables.set(\"auditId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Lire l'audit (adresse du Location)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/audits/{{auditId}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Score 50\", () => pm.expect(pm.response.json().score).to.eql(50));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Historique du livrable",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livrables/{{livrableId}}/audits"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"1 audit\", () => pm.expect(pm.response.json().length).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 - Erreurs REST (cohérence des données)",
+      "item": [
+        {
+          "name": "400 - validation (nom et responsable vides)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projets"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"\",\n  \"responsable\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"Corps d'erreur uniforme\", () => { pm.expect(e.statut).to.eql(400); pm.expect(e.details.length).to.eql(2); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 - valeur d'énumération inconnue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projets/{{projetId}}/livrables"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"x\",\n  \"type\": \"PROTOTYPE\",\n  \"version\": \"1\",\n  \"couvertureTests\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Le champ en cause est nommé\", () => pm.expect(pm.response.json().details[0]).to.include(\"type\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "404 - projet inexistant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projets/999999"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"404 Not Found\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Message explicite\", () => pm.expect(pm.response.json().message).to.include(\"introuvable\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 - nom de projet déjà pris",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projets"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"{{nomProjet}}\",\n  \"responsable\": \"X\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"409 Conflict\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 - supprimer un projet non vide",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projets/{{projetId}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"409 Conflict\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"Le décompte est indiqué\", () => pm.expect(pm.response.json().message).to.include(\"1 livrable\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "405 - méthode non autorisée",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projets"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"405 Method Not Allowed\", () => pm.response.to.have.status(405));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 - Service SOAP d'audit",
+      "item": [
+        {
+          "name": "auditerLivrable - non conforme",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{soapUrl}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:aud=\"http://devtrack/audit\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <aud:auditerLivrable>\n         <livrable>\n            <aud:nom>Release Portail</aud:nom>\n            <aud:type>RELEASE</aud:type>\n            <aud:version>1.1</aud:version>\n            <aud:couvertureTests>65</aud:couvertureTests>\n            <aud:bugsCritiques>1</aud:bugsCritiques>\n            <aud:documentationPresente>true</aud:documentationPresente>\n            <aud:nbTodo>12</aud:nbTodo>\n         </livrable>\n      </aud:auditerLivrable>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Verdict NON_CONFORME\", () => pm.expect(pm.response.text()).to.include(\"NON_CONFORME\"));",
+                  "pm.test(\"Score 50\", () => pm.expect(pm.response.text()).to.match(/<ns2:score>50<\\/ns2:score>/));",
+                  "pm.test(\"Règles R01 et R02 violées\", () => { pm.expect(pm.response.text()).to.include(\"R01\"); pm.expect(pm.response.text()).to.include(\"R02\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "auditerLivrable - conforme",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{soapUrl}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:aud=\"http://devtrack/audit\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <aud:auditerLivrable>\n         <livrable>\n            <aud:nom>Release Portail</aud:nom>\n            <aud:type>RELEASE</aud:type>\n            <aud:version>1.0</aud:version>\n            <aud:couvertureTests>82.5</aud:couvertureTests>\n            <aud:bugsCritiques>0</aud:bugsCritiques>\n            <aud:documentationPresente>true</aud:documentationPresente>\n            <aud:nbTodo>3</aud:nbTodo>\n         </livrable>\n      </aud:auditerLivrable>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Verdict CONFORME, score 100\", () => { pm.expect(pm.response.text()).to.match(/<ns2:verdict>CONFORME<\\/ns2:verdict>/); pm.expect(pm.response.text()).to.match(/<ns2:score>100<\\/ns2:score>/); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "listerRegles",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{soapUrl}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:aud=\"http://devtrack/audit\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <aud:listerRegles>\n         <typeLivrable>RELEASE</typeLivrable>\n      </aud:listerRegles>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"4 règles pour une RELEASE\", () => pm.expect((pm.response.text().match(/<regle>/g) || []).length).to.eql(4));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SOAP Fault - type inconnu",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{soapUrl}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:aud=\"http://devtrack/audit\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <aud:auditerLivrable>\n         <livrable>\n            <aud:nom>Release Portail</aud:nom>\n            <aud:type>PROTOTYPE</aud:type>\n            <aud:version>1.1</aud:version>\n            <aud:couvertureTests>65</aud:couvertureTests>\n            <aud:bugsCritiques>1</aud:bugsCritiques>\n            <aud:documentationPresente>true</aud:documentationPresente>\n            <aud:nbTodo>12</aud:nbTodo>\n         </livrable>\n      </aud:auditerLivrable>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"500 (SOAP Fault)\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"Fault avec le code TYPE_INCONNU\", () => { pm.expect(pm.response.text()).to.include(\"<faultstring>\"); pm.expect(pm.response.text()).to.include(\"TYPE_INCONNU\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Requêtes SOAP brutes (équivalent de SoapUI). Le service doit être lancé avec serveur-soap.cmd. Le contrat est dans contrat/ServiceAudit.wsdl."
+    },
+    {
+      "name": "7 - Nettoyage (remet la base comme avant)",
+      "item": [
+        {
+          "name": "Supprimer l'incident",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/incidents/{{incidentId}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"204 No Content\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Supprimer le livrable (et ses audits)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livrables/{{livrableId}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"204 No Content\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Supprimer le projet",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projets/{{projetId}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"204 No Content\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Vérifier la suppression",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projets/{{projetId}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"404 après suppression\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/devtrack/api"
+    },
+    {
+      "key": "soapUrl",
+      "value": "http://localhost:8081/audit"
+    },
+    {
+      "key": "nomProjet",
+      "value": ""
+    },
+    {
+      "key": "projetId",
+      "value": ""
+    },
+    {
+      "key": "livrableId",
+      "value": ""
+    },
+    {
+      "key": "incidentId",
+      "value": ""
+    },
+    {
+      "key": "auditId",
+      "value": ""
+    }
+  ]
+}

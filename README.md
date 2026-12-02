@@ -130,6 +130,8 @@ curl.exe -i -X POST -H "Content-Type: application/json" -d '{\"nom\":\"Mon proje
 
 Organisation en couches : `modele` (entités JPA), `metier` (validation et règles de cohérence), `ressource` (JAX-RS, traduit HTTP en appels métier), `erreur` (exceptions et gestionnaire JSON), `persistance` (`JpaUtil`).
 
+**Postman** : la collection [docs/postman/DevTrack.postman_collection.json](docs/postman/DevTrack.postman_collection.json) contient 27 requêtes (REST et SOAP) avec leurs tests. Dans Postman : *Import*, choisir le fichier, puis clic droit sur la collection, *Run collection* (MySQL, `serveur-rest.cmd` et `serveur-soap.cmd` doivent tourner). Les requêtes s'enchaînent (les identifiants créés sont réutilisés) et la collection supprime ce qu'elle a créé.
+
 Les tests d'intégration (`ApiRestTest`) lancent l'API réelle sur un port libre avec une base H2 en mémoire : aucun MySQL n'est nécessaire pour `.\mvnw.cmd test`.
 
 ## Interface graphique (phase 4)

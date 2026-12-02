@@ -735,6 +735,9 @@ GET    /projets/999                                    -> 404  "Projet 999 intro
         "Service SOAP publié : WSDL et XSD récupérés, requêtes brutes envoyées avec curl (réponses conservées dans "
         "<font name='Consolas'>contrat/exemples/</font>), client à proxy généré.",
         "API REST déployée sur Tomcat 10 avec MySQL : scénario complet décrit en 6.5.",
+        "Collection <b>Postman</b> fournie (<font name='Consolas'>docs/postman/</font>) : 27 requêtes REST et SOAP, avec "
+        "assertions, qui s'enchaînent et se nettoient. Son enchaînement a été rejoué contre les vrais serveurs (tous "
+        "les statuts HTTP attendus : 201, 200, 400, 404, 405, 409, 204, et 500 pour le SOAP Fault).",
         "Interface JavaFX lancée contre les deux serveurs, parcourue par un outil de test qui prend les captures des "
         "figures 2 à 6 (audit complet : SOAP, rapport, historique REST)."))
     s.append(h2("8.3 Limites des vérifications"))
