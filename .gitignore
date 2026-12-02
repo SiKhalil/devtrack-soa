@@ -1,0 +1,11 @@
+# Dossiers générés (interdits dans le dépôt par l'énoncé)
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Système
+Thumbs.db
+.DS_Store

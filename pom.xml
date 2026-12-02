@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- POM parent : il ne contient pas de code, il regroupe les 4 modules
+         et impose les mêmes réglages (Java 17, UTF-8) à tous. -->
+    <groupId>devtrack</groupId>
+    <artifactId>devtrack-soa</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>DevTrack SOA</name>
+    <description>Plateforme d'audit de qualité logicielle, de gestion d'incidents et de conformité de livrables</description>
+
+    <modules>
+        <module>devtrack-xml</module>
+        <module>devtrack-soap</module>
+        <module>devtrack-rest</module>
+        <module>devtrack-client</module>
+    </modules>
+
+    <properties>
+        <!-- L'énoncé conseille Java 17 : on compile pour la version 17 même si le JDK installé est plus récent. -->
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
