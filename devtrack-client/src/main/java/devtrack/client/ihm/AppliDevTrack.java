@@ -27,6 +27,7 @@ public class AppliDevTrack extends Application {
         barreEtat.getStyleClass().add("barre-etat");
         barreEtat.setMaxWidth(Double.MAX_VALUE);
         Contexte ctx = new Contexte(new ClientRest(urlRest), new ServiceAuditClient(urlSoap), barreEtat);
+        ctx.setFenetre(fenetre);
 
         OngletProjets projets = new OngletProjets(ctx);
         OngletLivrables livrables = new OngletLivrables(ctx);

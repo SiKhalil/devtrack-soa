@@ -153,6 +153,12 @@ Erreur de validation renvoyée par l'API et affichée telle quelle :
 
 Adresses des services modifiables sans recompiler : propriétés `devtrack.rest.url` et `devtrack.soap.url`.
 
+Une vidéo de démonstration sous-titrée (scénario « du rouge au vert ») est produite par `OutilVideoDemo` : il pilote la vraie fenêtre et la filme avec FFmpeg (services démarrés, base dans l'état de `schema.sql`, `ffmpeg` dans le PATH) :
+
+```powershell
+.\mvnw.cmd -pl devtrack-client test-compile exec:exec -Dexec.classpathScope=test -Dclient.mainClass=devtrack.client.OutilVideoDemo -Dcapture.dossier=C:\chemin\de\sortie
+```
+
 Les captures ci-dessus sont produites par un outil de test (`OutilCaptures`) qui pilote la vraie fenêtre contre les vrais serveurs :
 
 ```powershell

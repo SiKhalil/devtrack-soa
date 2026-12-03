@@ -44,12 +44,26 @@ public final class Contexte {
 
     private final Label barreEtat;
     private Consumer<Livrable> versAudit = l -> { };
+    private javafx.stage.Window fenetre;
 
     public Contexte(ClientRest rest, ServiceAuditClient soap, Label barreEtat) {
         this.rest = rest;
         this.soap = soap;
         this.orchestrateur = new OrchestrateurAudit(soap, rest);
         this.barreEtat = barreEtat;
+    }
+
+    /** Fenêtre principale : propriétaire des boîtes de dialogue (centrées sur elle, toujours au-dessus d'elle). */
+    public void setFenetre(javafx.stage.Window fenetre) {
+        this.fenetre = fenetre;
+    }
+
+    private Alert alerte(Alert.AlertType type, String message, ButtonType... boutons) {
+        Alert alerte = new Alert(type, message, boutons);
+        if (fenetre != null) {
+            alerte.initOwner(fenetre);
+        }
+        return alerte;
     }
 
     /** Branché par l'application : permet à l'onglet Livrables d'envoyer un livrable vers l'onglet Audit. */
@@ -116,7 +130,7 @@ public final class Contexte {
         barreEtat.getStyleClass().add("etat-erreur");
         barreEtat.setText(titre);
 
-        Alert alerte = new Alert(Alert.AlertType.ERROR);
+        Alert alerte = alerte(Alert.AlertType.ERROR, "");
         alerte.setTitle("Erreur");
         alerte.setHeaderText(titre);
         alerte.setContentText(detail);
@@ -125,13 +139,13 @@ public final class Contexte {
 
     /** Refus local (saisie invalide) : pas besoin d'interroger le serveur. */
     public void refuser(String message) {
-        Alert alerte = new Alert(Alert.AlertType.WARNING, message);
+        Alert alerte = alerte(Alert.AlertType.WARNING, message);
         alerte.setHeaderText("Saisie incorrecte");
         alerte.show();
     }
 
     public boolean confirmer(String message) {
-        Alert alerte = new Alert(Alert.AlertType.CONFIRMATION, message, ButtonType.OK, ButtonType.CANCEL);
+        Alert alerte = alerte(Alert.AlertType.CONFIRMATION, message, ButtonType.OK, ButtonType.CANCEL);
         alerte.setHeaderText("Confirmation");
         return alerte.showAndWait().filter(b -> b == ButtonType.OK).isPresent();
     }

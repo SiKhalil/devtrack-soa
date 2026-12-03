@@ -26,6 +26,7 @@ public class OngletLivrables extends Tab implements Rafraichissable {
 
     private final Contexte ctx;
     private final ComboBox<Projet> projet = new ComboBox<>();
+    private Long dernierProjetId;
     private final ObservableList<Livrable> livrables = FXCollections.observableArrayList();
     private final TableView<Livrable> table = new TableView<>(livrables);
 
@@ -45,13 +46,20 @@ public class OngletLivrables extends Tab implements Rafraichissable {
         projet.setItems(ctx.projets);
         projet.setPromptText("Choisissez un projet");
         projet.setPrefWidth(280);
-        projet.getSelectionModel().selectedItemProperty().addListener((obs, ancien, p) -> chargerLivrables());
-        // Quand la liste des projets arrive, on sélectionne le premier pour ne pas afficher un onglet vide.
-        ctx.projets.addListener((javafx.collections.ListChangeListener<Projet>) c -> {
-            if (projet.getSelectionModel().getSelectedItem() == null && !ctx.projets.isEmpty()) {
-                projet.getSelectionModel().selectFirst();
+        projet.getSelectionModel().selectedItemProperty().addListener((obs, ancien, p) -> {
+            if (p != null) {
+                dernierProjetId = p.id();
             }
+            chargerLivrables();
         });
+        // Quand la liste des projets est rechargée (création, modification...), la liste déroulante perd sa sélection :
+        // on resélectionne le même projet (ou le premier). runLater : après le traitement interne du ComboBox.
+        ctx.projets.addListener((javafx.collections.ListChangeListener<Projet>) c -> javafx.application.Platform.runLater(() -> {
+            if (projet.getSelectionModel().getSelectedItem() == null && !ctx.projets.isEmpty()) {
+                Projet memeProjet = ctx.projetParId(dernierProjetId);
+                projet.getSelectionModel().select(memeProjet != null ? memeProjet : ctx.projets.get(0));
+            }
+        }));
 
         Outils.ajuster(table);
         table.getColumns().add(Outils.colonne("N°", 45, Livrable::id));
