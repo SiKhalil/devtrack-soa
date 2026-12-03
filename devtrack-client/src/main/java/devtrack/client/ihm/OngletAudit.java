@@ -196,10 +196,11 @@ public class OngletAudit extends Tab implements Rafraichissable {
     }
 
     private void afficher(RapportAudit rapport) {
-        boolean conforme = rapport.getVerdict() == Verdict.CONFORME;
-        verdict.setText(conforme ? "CONFORME" : "NON CONFORME");
-        verdict.getStyleClass().removeAll("badge-neutre", "badge-conforme", "badge-non-conforme");
-        verdict.getStyleClass().add(conforme ? "badge-conforme" : "badge-non-conforme");
+        EtatBadge etat = EtatBadge.pour(rapport.getVerdict() == Verdict.CONFORME,
+                rapport.getViolations().getViolation().size());
+        verdict.setText(etat.texte());
+        verdict.getStyleClass().removeAll("badge-neutre", "badge-conforme", "badge-alerte", "badge-non-conforme");
+        verdict.getStyleClass().add(etat.classeCss());
         barreScore.setProgress(rapport.getScore() / 100.0);
         texteScore.setText("Score " + rapport.getScore() + "/100 · seuil " + rapport.getSeuilConformite());
         List<Violation> liste = rapport.getViolations().getViolation();

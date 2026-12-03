@@ -139,7 +139,7 @@ Les tests d'intégration (`ApiRestTest`) lancent l'API réelle sur un port libre
 Application JavaFX qui remplace la console et consomme les deux services :
 
 - **Projets, Livrables, Incidents** : CRUD complet via l'API REST (JSON sur HTTP). Les erreurs du serveur (validation 400, conflit 409, absence 404) sont affichées avec les messages de l'API.
-- **Audit qualité** : le client envoie les métriques d'un livrable au service **SOAP** (proxy généré par `wsimport` depuis le WSDL), affiche le rapport (verdict, score, règles violées) et les règles du référentiel XML, puis enregistre le résultat dans l'historique via **REST**. C'est le client qui orchestre les deux services, qui ne se connaissent pas.
+- **Audit qualité** : le client envoie les métriques d'un livrable au service **SOAP** (proxy généré par `wsimport` depuis le WSDL), affiche le rapport (verdict, score, règles violées) et les règles du référentiel XML, puis enregistre le résultat dans l'historique via **REST**. C'est le client qui orchestre les deux services, qui ne se connaissent pas. Le verdict s'affiche en feu tricolore : rouge (NON CONFORME), orange (CONFORME + ALERTE : une règle non bloquante n'est pas respectée) ou vert (CONFORME sans violation).
 - Les appels réseau s'exécutent hors du thread JavaFX : la fenêtre ne se fige jamais.
 
 | | |

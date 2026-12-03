@@ -82,6 +82,11 @@
 .badge-non-conforme {
     -fx-background-color: #c62828;
 }
+/* Conforme, mais une règle non bloquante n'est pas respectée : orange, texte foncé pour le contraste */
+.badge-alerte {
+    -fx-background-color: #f2a541;
+    -fx-text-fill: #0b1f3a;
+}
 .badge-neutre {
     -fx-background-color: #9aa5b1;
 }
