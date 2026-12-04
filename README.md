@@ -7,6 +7,7 @@ Mini-projet « Architecture SOA et services web » (LSI3, Faculté des Sciences 
 > État : phases 0 à 4 terminées (squelette et base, XML/XSD/XPath, service SOAP, API REST + MySQL, interface JavaFX). Il reste le rapport PDF, la vidéo et les fiches de feedback.
 
 Rapport PDF : [docs/rapport/Rapport-DevTrack-SOA.pdf](docs/rapport/Rapport-DevTrack-SOA.pdf) (générateur : `docs/rapport/generer_rapport.py`, nécessite `reportlab`).
+Présentation : [docs/presentation/DevTrack_SOA_presentation.pptx](docs/presentation/DevTrack_SOA_presentation.pptx) · Vidéo de démonstration (2 min, sous-titrée) : [docs/video/demo-devtrack.mp4](docs/video/demo-devtrack.mp4).
 
 ## Démarrage rapide (3 terminaux)
 
